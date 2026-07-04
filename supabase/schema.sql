@@ -70,6 +70,7 @@ returns boolean language sql security definer as $$
 $$;
 
 -- groups
+create policy "groups: owner can read"     on groups for select using (owner_id = auth.uid());
 create policy "groups: members can read"   on groups for select using (is_group_member(id));
 create policy "groups: owner can insert"   on groups for insert with check (owner_id = auth.uid());
 create policy "groups: owner can update"   on groups for update using (owner_id = auth.uid());

@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { useRouter } from "@/i18n/navigation"
 import type { GroupMember } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -25,6 +26,7 @@ export function NewExpenseForm({
   members: GroupMember[]
   action: (formData: FormData) => Promise<void>
 }) {
+  const t = useTranslations("NewExpenseForm")
   const router = useRouter()
   const [selectedParticipants, setSelectedParticipants] = useState<string[]>(
     members.map((m) => m.id)
@@ -43,7 +45,7 @@ export function NewExpenseForm({
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (selectedParticipants.length === 0) {
-      setError("Select at least one participant.")
+      setError(t("selectAtLeastOneParticipant"))
       return
     }
     setError(null)
@@ -62,7 +64,7 @@ export function NewExpenseForm({
       router.push(`/groups/${groupId}`)
       router.refresh()
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong")
+      setError(err instanceof Error ? err.message : t("somethingWrong"))
       setLoading(false)
     }
   }
@@ -70,7 +72,7 @@ export function NewExpenseForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Add expense — {groupName}</CardTitle>
+        <CardTitle>{t("title", { groupName })}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -81,13 +83,13 @@ export function NewExpenseForm({
           )}
 
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="description">Description</Label>
-            <Input id="description" name="description" placeholder="e.g. Dinner at La Terrazza" required />
+            <Label htmlFor="description">{t("description")}</Label>
+            <Input id="description" name="description" placeholder={t("descriptionPlaceholder")} required />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="amount">Amount</Label>
+              <Label htmlFor="amount">{t("amount")}</Label>
               <Input
                 id="amount"
                 name="amount"
@@ -99,16 +101,16 @@ export function NewExpenseForm({
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label>Currency</Label>
+              <Label>{t("currency")}</Label>
               <CurrencySelect value={currency} onValueChange={setCurrency} />
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <Label>Paid by</Label>
+            <Label>{t("paidBy")}</Label>
             <Select value={paidBy} onValueChange={(v) => v && setPaidBy(v)}>
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select person" />
+                <SelectValue placeholder={t("selectPerson")} />
               </SelectTrigger>
               <SelectContent>
                 {members.map((m) => (
@@ -121,7 +123,7 @@ export function NewExpenseForm({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="date">Date</Label>
+            <Label htmlFor="date">{t("date")}</Label>
             <Input
               id="date"
               name="date"
@@ -132,7 +134,7 @@ export function NewExpenseForm({
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label>Split between</Label>
+            <Label>{t("splitBetween")}</Label>
             <div className="flex flex-col gap-2 rounded-lg border p-3">
               {members.map((m) => (
                 <div key={m.id} className="flex items-center gap-2">
@@ -148,16 +150,16 @@ export function NewExpenseForm({
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              {selectedParticipants.length} of {members.length} selected
+              {t("selectedOf", { selected: selectedParticipants.length, total: members.length })}
             </p>
           </div>
 
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={() => router.back()} className="flex-1">
-              Cancel
+              {t("cancel")}
             </Button>
             <Button type="submit" disabled={loading} className="flex-1">
-              {loading ? "Saving…" : "Add expense"}
+              {loading ? t("saving") : t("addExpense")}
             </Button>
           </div>
         </form>

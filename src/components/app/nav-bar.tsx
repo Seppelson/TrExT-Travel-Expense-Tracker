@@ -1,12 +1,14 @@
 "use client"
 
-import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import type { User } from "@supabase/supabase-js"
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
+import { Link, useRouter } from "@/i18n/navigation"
+import { LocaleSwitcher } from "@/components/app/locale-switcher"
 
 export function NavBar({ user }: { user: User }) {
+  const t = useTranslations("NavBar")
   const router = useRouter()
   const supabase = createClient()
 
@@ -26,8 +28,9 @@ export function NavBar({ user }: { user: User }) {
           <span className="text-sm text-muted-foreground hidden sm:block">
             {user.user_metadata?.full_name ?? user.email}
           </span>
+          <LocaleSwitcher />
           <Button variant="ghost" size="sm" onClick={signOut}>
-            Sign out
+            {t("signOut")}
           </Button>
         </div>
       </div>

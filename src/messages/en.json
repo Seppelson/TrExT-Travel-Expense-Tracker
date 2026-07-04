@@ -1,0 +1,129 @@
+{
+  "Metadata": {
+    "title": "TrExT – Travel Expense Tracker",
+    "description": "Split group travel expenses fairly across any currency"
+  },
+  "LandingPage": {
+    "appName": "TrExT",
+    "tagline": "Travel Expense Tracker",
+    "description": "Split group travel expenses fairly. Log costs in any currency, settle up in your chosen one — no spreadsheets needed.",
+    "getStarted": "Get started",
+    "logIn": "Log in",
+    "featureMultiCurrency": "Multi-currency",
+    "featureLiveRates": "Live exchange rates",
+    "featureMinimalTransfers": "Minimal transfers"
+  },
+  "LoginPage": {
+    "appName": "TrExT",
+    "subtitle": "Sign in to manage your travel expenses",
+    "magicLinkSent": "Check your email — a magic link has been sent to <b>{email}</b>.",
+    "continueWithGoogle": "Continue with Google",
+    "or": "or",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sending": "Sending…",
+    "sendMagicLink": "Send magic link"
+  },
+  "NavBar": {
+    "signOut": "Sign out",
+    "language": "Language"
+  },
+  "Dashboard": {
+    "title": "Your Groups",
+    "newGroup": "New group",
+    "settled": "Settled",
+    "created": "Created {date}",
+    "emptyTitle": "No groups yet.",
+    "emptySubtitle": "Create one to start tracking expenses."
+  },
+  "GroupsNew": {
+    "title": "New Group",
+    "groupName": "Group name",
+    "groupNamePlaceholder": "e.g. Italy Trip 2025",
+    "settlementCurrency": "Settlement currency",
+    "createGroup": "Create group"
+  },
+  "GroupDetail": {
+    "settled": "Settled",
+    "addExpense": "Add expense",
+    "settleUp": "Settle up",
+    "expenses": "Expenses"
+  },
+  "MemberList": {
+    "members": "Members",
+    "copyInviteLink": "Copy invite link",
+    "copied": "Copied!",
+    "addGuest": "Add guest",
+    "addGuestMemberTitle": "Add guest member",
+    "guestNamePlaceholder": "Guest name",
+    "adding": "Adding…",
+    "add": "Add",
+    "you": "you",
+    "guest": "guest"
+  },
+  "ExpenseList": {
+    "empty": "No expenses yet. Add the first one!",
+    "paidByPrefix": "Paid by",
+    "delete": "Delete",
+    "deleting": "…"
+  },
+  "NewExpenseForm": {
+    "title": "Add expense — {groupName}",
+    "selectAtLeastOneParticipant": "Select at least one participant.",
+    "somethingWrong": "Something went wrong",
+    "description": "Description",
+    "descriptionPlaceholder": "e.g. Dinner at La Terrazza",
+    "amount": "Amount",
+    "currency": "Currency",
+    "selectPerson": "Select person",
+    "paidBy": "Paid by",
+    "date": "Date",
+    "splitBetween": "Split between",
+    "selectedOf": "{selected} of {total} selected",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "addExpense": "Add expense"
+  },
+  "SettleView": {
+    "settlementIn": "Settlement in {currency}",
+    "back": "← Back",
+    "balances": "Balances",
+    "paidShare": "Paid {paid} · Share {share}",
+    "transfersTitle": "Transfers to settle",
+    "everyoneEven": "Everyone is even!",
+    "adjustmentsTitle": "Adjustments",
+    "owes": "owes",
+    "extra": "extra",
+    "remove": "Remove",
+    "from": "From",
+    "to": "To",
+    "amountWithCurrency": "Amount ({currency})",
+    "noteOptional": "Note (optional)",
+    "notePlaceholder": "e.g. ski rental",
+    "adding": "Adding…",
+    "addAdjustment": "Add adjustment",
+    "settling": "Settling…",
+    "markSettled": "Mark group as settled",
+    "settledNotice": "This group has been settled.",
+    "fromToMustDiffer": "From and To must be different.",
+    "confirmSettle": "Mark this group as settled? This cannot be undone."
+  },
+  "JoinGroupView": {
+    "invalidInviteTitle": "Invalid invite link.",
+    "invalidInviteSubtitle": "This group may not exist.",
+    "joinTitle": "Join \"{groupName}\"",
+    "settlementCurrency": "Settlement currency: {currency}",
+    "joining": "Joining…",
+    "joinAs": "Join as {name}",
+    "signInToJoin": "Sign in to join with account",
+    "orJoinAsGuest": "or join as guest",
+    "yourName": "Your name",
+    "yourNamePlaceholder": "e.g. Alex",
+    "joinAsGuest": "Join as guest",
+    "guestNotice": "Guests are tracked in the group but can't log in or add expenses themselves.",
+    "somethingWrong": "Something went wrong"
+  },
+  "CurrencySelect": {
+    "placeholder": "Select currency"
+  }
+}

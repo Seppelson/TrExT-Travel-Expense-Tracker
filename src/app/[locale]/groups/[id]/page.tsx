@@ -1,6 +1,7 @@
-import Link from "next/link"
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
+import { getLocale, getTranslations } from "next-intl/server"
 import { createClient } from "@/lib/supabase/server"
+import { Link, redirect } from "@/i18n/navigation"
 import { buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
@@ -12,9 +13,12 @@ import type { ExpenseWithDetails } from "@/lib/types"
 
 export default async function GroupPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  const t = await getTranslations("GroupDetail")
+  const locale = await getLocale()
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect("/login")
+  if (!user) return redirect({ href: "/login", locale })
 
   const { data: group } = await supabase.from("groups").select("*").eq("id", id).single()
   if (!group) notFound()
@@ -54,7 +58,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
     expensesWithDetails.push({ ...expense, payer, participants })
   }
 
-  const inviteUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/join/${group.invite_code}`
+  const inviteUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? ""}/${locale}/join/${group.invite_code}`
   const isOwner = group.owner_id === user.id
 
   return (
@@ -65,15 +69,15 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="text-2xl font-bold">{group.name}</h1>
             <Badge variant="outline">{group.payout_currency}</Badge>
-            {group.is_settled && <Badge variant="secondary">Settled</Badge>}
+            {group.is_settled && <Badge variant="secondary">{t("settled")}</Badge>}
           </div>
           {!group.is_settled && (
             <div className="flex gap-2 shrink-0">
               <Link href={`/groups/${id}/expenses/new`} className={cn(buttonVariants({ size: "sm" }))}>
-                Add expense
+                {t("addExpense")}
               </Link>
               <Link href={`/groups/${id}/settle`} className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-                Settle up
+                {t("settleUp")}
               </Link>
             </div>
           )}
@@ -92,7 +96,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
         <Separator />
 
         <div>
-          <h2 className="text-lg font-semibold mb-3">Expenses</h2>
+          <h2 className="text-lg font-semibold mb-3">{t("expenses")}</h2>
           <ExpenseList
             expenses={expensesWithDetails}
             payoutCurrency={group.payout_currency}

@@ -1,0 +1,129 @@
+{
+  "Metadata": {
+    "title": "TrExT – Reisekostenabrechnung",
+    "description": "Teile Gruppenreisekosten fair auf, in jeder Währung"
+  },
+  "LandingPage": {
+    "appName": "TrExT",
+    "tagline": "Reisekostenabrechnung",
+    "description": "Teile Gruppenreisekosten fair auf. Erfasse Kosten in beliebiger Währung und rechne in deiner gewünschten Währung ab — ganz ohne Tabellen.",
+    "getStarted": "Loslegen",
+    "logIn": "Anmelden",
+    "featureMultiCurrency": "Mehrere Währungen",
+    "featureLiveRates": "Aktuelle Wechselkurse",
+    "featureMinimalTransfers": "Minimale Überweisungen"
+  },
+  "LoginPage": {
+    "appName": "TrExT",
+    "subtitle": "Melde dich an, um deine Reisekosten zu verwalten",
+    "magicLinkSent": "Prüfe deine E-Mails — ein Magic Link wurde an <b>{email}</b> gesendet.",
+    "continueWithGoogle": "Mit Google fortfahren",
+    "or": "oder",
+    "email": "E-Mail",
+    "emailPlaceholder": "du@beispiel.de",
+    "sending": "Wird gesendet…",
+    "sendMagicLink": "Magic Link senden"
+  },
+  "NavBar": {
+    "signOut": "Abmelden",
+    "language": "Sprache"
+  },
+  "Dashboard": {
+    "title": "Deine Gruppen",
+    "newGroup": "Neue Gruppe",
+    "settled": "Abgerechnet",
+    "created": "Erstellt am {date}",
+    "emptyTitle": "Noch keine Gruppen.",
+    "emptySubtitle": "Erstelle eine, um Ausgaben zu erfassen."
+  },
+  "GroupsNew": {
+    "title": "Neue Gruppe",
+    "groupName": "Gruppenname",
+    "groupNamePlaceholder": "z. B. Italien-Reise 2025",
+    "settlementCurrency": "Abrechnungswährung",
+    "createGroup": "Gruppe erstellen"
+  },
+  "GroupDetail": {
+    "settled": "Abgerechnet",
+    "addExpense": "Ausgabe hinzufügen",
+    "settleUp": "Abrechnen",
+    "expenses": "Ausgaben"
+  },
+  "MemberList": {
+    "members": "Mitglieder",
+    "copyInviteLink": "Einladungslink kopieren",
+    "copied": "Kopiert!",
+    "addGuest": "Gast hinzufügen",
+    "addGuestMemberTitle": "Gastmitglied hinzufügen",
+    "guestNamePlaceholder": "Name des Gasts",
+    "adding": "Wird hinzugefügt…",
+    "add": "Hinzufügen",
+    "you": "du",
+    "guest": "Gast"
+  },
+  "ExpenseList": {
+    "empty": "Noch keine Ausgaben. Füge die erste hinzu!",
+    "paidByPrefix": "Bezahlt von",
+    "delete": "Löschen",
+    "deleting": "…"
+  },
+  "NewExpenseForm": {
+    "title": "Ausgabe hinzufügen — {groupName}",
+    "selectAtLeastOneParticipant": "Wähle mindestens eine teilnehmende Person aus.",
+    "somethingWrong": "Etwas ist schiefgelaufen",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "z. B. Abendessen im La Terrazza",
+    "amount": "Betrag",
+    "currency": "Währung",
+    "selectPerson": "Person auswählen",
+    "paidBy": "Bezahlt von",
+    "date": "Datum",
+    "splitBetween": "Aufteilen zwischen",
+    "selectedOf": "{selected} von {total} ausgewählt",
+    "cancel": "Abbrechen",
+    "saving": "Wird gespeichert…",
+    "addExpense": "Ausgabe hinzufügen"
+  },
+  "SettleView": {
+    "settlementIn": "Abrechnung in {currency}",
+    "back": "← Zurück",
+    "balances": "Salden",
+    "paidShare": "Bezahlt {paid} · Anteil {share}",
+    "transfersTitle": "Ausstehende Überweisungen",
+    "everyoneEven": "Alle sind ausgeglichen!",
+    "adjustmentsTitle": "Anpassungen",
+    "owes": "schuldet",
+    "extra": "zusätzlich",
+    "remove": "Entfernen",
+    "from": "Von",
+    "to": "An",
+    "amountWithCurrency": "Betrag ({currency})",
+    "noteOptional": "Notiz (optional)",
+    "notePlaceholder": "z. B. Skiverleih",
+    "adding": "Wird hinzugefügt…",
+    "addAdjustment": "Anpassung hinzufügen",
+    "settling": "Wird abgerechnet…",
+    "markSettled": "Gruppe als abgerechnet markieren",
+    "settledNotice": "Diese Gruppe wurde abgerechnet.",
+    "fromToMustDiffer": "Von und An müssen unterschiedlich sein.",
+    "confirmSettle": "Gruppe als abgerechnet markieren? Dies kann nicht rückgängig gemacht werden."
+  },
+  "JoinGroupView": {
+    "invalidInviteTitle": "Ungültiger Einladungslink.",
+    "invalidInviteSubtitle": "Diese Gruppe existiert möglicherweise nicht.",
+    "joinTitle": "\"{groupName}\" beitreten",
+    "settlementCurrency": "Abrechnungswährung: {currency}",
+    "joining": "Trete bei…",
+    "joinAs": "Beitreten als {name}",
+    "signInToJoin": "Mit Konto anmelden, um beizutreten",
+    "orJoinAsGuest": "oder als Gast beitreten",
+    "yourName": "Dein Name",
+    "yourNamePlaceholder": "z. B. Alex",
+    "joinAsGuest": "Als Gast beitreten",
+    "guestNotice": "Gäste werden in der Gruppe erfasst, können sich aber nicht anmelden oder selbst Ausgaben hinzufügen.",
+    "somethingWrong": "Etwas ist schiefgelaufen"
+  },
+  "CurrencySelect": {
+    "placeholder": "Währung auswählen"
+  }
+}

@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 import { createAdjustment, deleteAdjustment } from "@/actions/adjustments"
 import { settleGroup } from "@/actions/groups"
 import type { Group, GroupMember, MemberBalance, Transfer, Adjustment } from "@/lib/types"
@@ -31,6 +32,7 @@ export function SettleView({
   adjustments: Adjustment[]
   isOwner: boolean
 }) {
+  const t = useTranslations("SettleView")
   const [adjFrom, setAdjFrom] = useState(members[0]?.id ?? "")
   const [adjTo, setAdjTo] = useState(members[1]?.id ?? "")
   const [adjAmount, setAdjAmount] = useState("")
@@ -41,7 +43,7 @@ export function SettleView({
 
   async function handleAddAdjustment(e: React.FormEvent) {
     e.preventDefault()
-    if (adjFrom === adjTo) { setError("From and To must be different."); return }
+    if (adjFrom === adjTo) { setError(t("fromToMustDiffer")); return }
     setError(null)
     setAdding(true)
     const fd = new FormData()
@@ -61,7 +63,7 @@ export function SettleView({
   }
 
   async function handleSettle() {
-    if (!confirm("Mark this group as settled? This cannot be undone.")) return
+    if (!confirm(t("confirmSettle"))) return
     setSettling(true)
     await settleGroup(group.id)
     setSettling(false)
@@ -74,16 +76,16 @@ export function SettleView({
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">{group.name}</h1>
-          <p className="text-sm text-muted-foreground">Settlement in {cur}</p>
+          <p className="text-sm text-muted-foreground">{t("settlementIn", { currency: cur })}</p>
         </div>
         <Link href={`/groups/${group.id}`} className={cn(buttonVariants({ variant: "outline" }))}>
-          ← Back
+          {t("back")}
         </Link>
       </div>
 
       {/* Balances */}
       <Card>
-        <CardHeader><CardTitle className="text-base">Balances</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base">{t("balances")}</CardTitle></CardHeader>
         <CardContent className="p-0">
           <div className="divide-y">
             {balances.map(({ member, totalPaid, totalShare, balance }) => (
@@ -91,7 +93,7 @@ export function SettleView({
                 <div className="flex flex-col">
                   <span className="font-medium">{member.display_name}</span>
                   <span className="text-xs text-muted-foreground">
-                    Paid {formatAmount(totalPaid, cur)} · Share {formatAmount(totalShare, cur)}
+                    {t("paidShare", { paid: formatAmount(totalPaid, cur), share: formatAmount(totalShare, cur) })}
                   </span>
                 </div>
                 <Badge variant={balance >= 0 ? "default" : "destructive"}>
@@ -105,18 +107,18 @@ export function SettleView({
 
       {/* Transfers */}
       <Card>
-        <CardHeader><CardTitle className="text-base">Transfers to settle</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base">{t("transfersTitle")}</CardTitle></CardHeader>
         <CardContent>
           {transfers.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Everyone is even!</p>
+            <p className="text-sm text-muted-foreground">{t("everyoneEven")}</p>
           ) : (
             <div className="flex flex-col gap-2">
-              {transfers.map((t, i) => (
+              {transfers.map((transfer, i) => (
                 <div key={i} className="flex items-center justify-between rounded-lg border px-3 py-2">
                   <span className="text-sm">
-                    <strong>{t.from.display_name}</strong> → <strong>{t.to.display_name}</strong>
+                    <strong>{transfer.from.display_name}</strong> → <strong>{transfer.to.display_name}</strong>
                   </span>
-                  <span className="font-semibold">{formatAmount(t.amount, cur)}</span>
+                  <span className="font-semibold">{formatAmount(transfer.amount, cur)}</span>
                 </div>
               ))}
             </div>
@@ -127,7 +129,7 @@ export function SettleView({
       {/* Adjustments */}
       {!group.is_settled && (
         <Card>
-          <CardHeader><CardTitle className="text-base">Adjustments</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base">{t("adjustmentsTitle")}</CardTitle></CardHeader>
           <CardContent className="flex flex-col gap-4">
             {adjustments.length > 0 && (
               <div className="flex flex-col gap-2">
@@ -138,7 +140,7 @@ export function SettleView({
                     <div key={adj.id} className="flex items-center justify-between rounded-lg border px-3 py-2">
                       <div className="flex flex-col">
                         <span className="text-sm">
-                          <strong>{from?.display_name}</strong> owes <strong>{to?.display_name}</strong> extra {formatAmount(adj.amount, cur)}
+                          <strong>{from?.display_name}</strong> {t("owes")} <strong>{to?.display_name}</strong> {t("extra")} {formatAmount(adj.amount, cur)}
                         </span>
                         {adj.note && <span className="text-xs text-muted-foreground">{adj.note}</span>}
                       </div>
@@ -148,7 +150,7 @@ export function SettleView({
                         className="text-destructive hover:text-destructive text-xs h-6 px-2"
                         onClick={() => handleDeleteAdj(adj.id)}
                       >
-                        Remove
+                        {t("remove")}
                       </Button>
                     </div>
                   )
@@ -162,7 +164,7 @@ export function SettleView({
               {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <Label>From</Label>
+                  <Label>{t("from")}</Label>
                   <Select value={adjFrom} onValueChange={(v) => v && setAdjFrom(v)}>
                     <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                     <SelectContent>
@@ -171,7 +173,7 @@ export function SettleView({
                   </Select>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <Label>To</Label>
+                  <Label>{t("to")}</Label>
                   <Select value={adjTo} onValueChange={(v) => v && setAdjTo(v)}>
                     <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                     <SelectContent>
@@ -182,7 +184,7 @@ export function SettleView({
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <Label>Amount ({cur})</Label>
+                  <Label>{t("amountWithCurrency", { currency: cur })}</Label>
                   <Input
                     type="number"
                     step="0.01"
@@ -194,16 +196,16 @@ export function SettleView({
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <Label>Note (optional)</Label>
+                  <Label>{t("noteOptional")}</Label>
                   <Input
-                    placeholder="e.g. ski rental"
+                    placeholder={t("notePlaceholder")}
                     value={adjNote}
                     onChange={(e) => setAdjNote(e.target.value)}
                   />
                 </div>
               </div>
               <Button type="submit" variant="outline" disabled={adding}>
-                {adding ? "Adding…" : "Add adjustment"}
+                {adding ? t("adding") : t("addAdjustment")}
               </Button>
             </form>
           </CardContent>
@@ -212,13 +214,13 @@ export function SettleView({
 
       {isOwner && !group.is_settled && (
         <Button variant="destructive" onClick={handleSettle} disabled={settling}>
-          {settling ? "Settling…" : "Mark group as settled"}
+          {settling ? t("settling") : t("markSettled")}
         </Button>
       )}
 
       {group.is_settled && (
         <Alert>
-          <AlertDescription>This group has been settled.</AlertDescription>
+          <AlertDescription>{t("settledNotice")}</AlertDescription>
         </Alert>
       )}
     </div>

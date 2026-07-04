@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { CURRENCIES } from "@/lib/types"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
@@ -14,6 +15,8 @@ export function CurrencySelect({
   value?: string
   onValueChange?: (v: string) => void
 }) {
+  const t = useTranslations("CurrencySelect")
+
   return (
     <Select
       name={name}
@@ -22,7 +25,7 @@ export function CurrencySelect({
       onValueChange={(v) => v && onValueChange?.(v)}
     >
       <SelectTrigger className="w-full">
-        <SelectValue placeholder="Select currency" />
+        <SelectValue placeholder={t("placeholder")} />
       </SelectTrigger>
       <SelectContent>
         {CURRENCIES.map((c) => (

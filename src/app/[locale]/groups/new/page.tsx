@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation"
+import { getLocale, getTranslations } from "next-intl/server"
 import { createClient } from "@/lib/supabase/server"
+import { redirect } from "@/i18n/navigation"
 import { createGroup } from "@/actions/groups"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -9,9 +10,12 @@ import { NavBar } from "@/components/app/nav-bar"
 import { CurrencySelect } from "@/components/app/currency-select"
 
 export default async function NewGroupPage() {
+  const t = await getTranslations("GroupsNew")
+  const locale = await getLocale()
+
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect("/login")
+  if (!user) return redirect({ href: "/login", locale })
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -19,19 +23,19 @@ export default async function NewGroupPage() {
       <main className="flex-1 container max-w-lg mx-auto px-4 py-8">
         <Card>
           <CardHeader>
-            <CardTitle>New Group</CardTitle>
+            <CardTitle>{t("title")}</CardTitle>
           </CardHeader>
           <CardContent>
             <form action={createGroup} className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="name">Group name</Label>
-                <Input id="name" name="name" placeholder="e.g. Italy Trip 2025" required />
+                <Label htmlFor="name">{t("groupName")}</Label>
+                <Input id="name" name="name" placeholder={t("groupNamePlaceholder")} required />
               </div>
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="payout_currency">Settlement currency</Label>
+                <Label htmlFor="payout_currency">{t("settlementCurrency")}</Label>
                 <CurrencySelect name="payout_currency" defaultValue="EUR" />
               </div>
-              <Button type="submit" className="w-full">Create group</Button>
+              <Button type="submit" className="w-full">{t("createGroup")}</Button>
             </form>
           </CardContent>
         </Card>

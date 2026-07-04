@@ -1,4 +1,6 @@
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
+import { getLocale } from "next-intl/server"
+import { redirect } from "@/i18n/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { NavBar } from "@/components/app/nav-bar"
 import { SettleView } from "@/components/app/settle-view"
@@ -7,9 +9,10 @@ import type { ExpenseWithDetails } from "@/lib/types"
 
 export default async function SettlePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  const locale = await getLocale()
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect("/login")
+  if (!user) return redirect({ href: "/login", locale })
 
   const { data: group } = await supabase.from("groups").select("*").eq("id", id).single()
   if (!group) notFound()

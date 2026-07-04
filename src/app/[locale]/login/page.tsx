@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useLocale, useTranslations } from "next-intl"
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -9,6 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
 export default function LoginPage() {
+  const t = useTranslations("LoginPage")
+  const locale = useLocale()
   const [email, setEmail] = useState("")
   const [sent, setSent] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -21,7 +24,7 @@ export default function LoginPage() {
     setError(null)
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: `${location.origin}/auth/callback` },
+      options: { emailRedirectTo: `${location.origin}/auth/callback?next=/${locale}/dashboard` },
     })
     if (error) setError(error.message)
     else setSent(true)
@@ -32,7 +35,7 @@ export default function LoginPage() {
     setError(null)
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${location.origin}/auth/callback` },
+      options: { redirectTo: `${location.origin}/auth/callback?next=/${locale}/dashboard` },
     })
     if (error) setError(error.message)
   }
@@ -41,8 +44,8 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">TrExT</CardTitle>
-          <CardDescription>Sign in to manage your travel expenses</CardDescription>
+          <CardTitle className="text-2xl font-bold">{t("appName")}</CardTitle>
+          <CardDescription>{t("subtitle")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           {error && (
@@ -54,7 +57,7 @@ export default function LoginPage() {
           {sent ? (
             <Alert>
               <AlertDescription>
-                Check your email — a magic link has been sent to <strong>{email}</strong>.
+                {t.rich("magicLinkSent", { email, b: (chunks) => <strong>{chunks}</strong> })}
               </AlertDescription>
             </Alert>
           ) : (
@@ -78,7 +81,7 @@ export default function LoginPage() {
                     fill="#EA4335"
                   />
                 </svg>
-                Continue with Google
+                {t("continueWithGoogle")}
               </Button>
 
               <div className="relative">
@@ -86,24 +89,24 @@ export default function LoginPage() {
                   <span className="w-full border-t" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-background px-2 text-muted-foreground">or</span>
+                  <span className="bg-background px-2 text-muted-foreground">{t("or")}</span>
                 </div>
               </div>
 
               <form onSubmit={handleMagicLink} className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t("email")}</Label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="you@example.com"
+                    placeholder={t("emailPlaceholder")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
                   />
                 </div>
                 <Button type="submit" disabled={loading} className="w-full">
-                  {loading ? "Sending…" : "Send magic link"}
+                  {loading ? t("sending") : t("sendMagicLink")}
                 </Button>
               </form>
             </>

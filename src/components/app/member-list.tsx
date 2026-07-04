@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { addGuestMember } from "@/actions/groups"
 import type { GroupMember } from "@/lib/types"
 import { Button } from "@/components/ui/button"
@@ -21,6 +22,7 @@ export function MemberList({
   isOwner: boolean
   currentUserId: string
 }) {
+  const t = useTranslations("MemberList")
   const [guestName, setGuestName] = useState("")
   const [copied, setCopied] = useState(false)
   const [adding, setAdding] = useState(false)
@@ -48,29 +50,29 @@ export function MemberList({
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-lg font-semibold">Members</h2>
+        <h2 className="text-lg font-semibold">{t("members")}</h2>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={copyInvite}>
-            {copied ? "Copied!" : "Copy invite link"}
+            {copied ? t("copied") : t("copyInviteLink")}
           </Button>
           {isOwner && (
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger render={<Button variant="outline" size="sm" />}>
-                Add guest
+                {t("addGuest")}
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Add guest member</DialogTitle>
+                  <DialogTitle>{t("addGuestMemberTitle")}</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleAddGuest} className="flex gap-2 mt-2">
                   <Input
-                    placeholder="Guest name"
+                    placeholder={t("guestNamePlaceholder")}
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     required
                   />
                   <Button type="submit" disabled={adding}>
-                    {adding ? "Adding…" : "Add"}
+                    {adding ? t("adding") : t("add")}
                   </Button>
                 </form>
               </DialogContent>
@@ -83,10 +85,10 @@ export function MemberList({
           <div key={m.id} className="flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm">
             <span>{m.display_name}</span>
             {m.user_id === currentUserId && (
-              <Badge variant="secondary" className="text-xs py-0 px-1.5">you</Badge>
+              <Badge variant="secondary" className="text-xs py-0 px-1.5">{t("you")}</Badge>
             )}
             {!m.user_id && (
-              <Badge variant="outline" className="text-xs py-0 px-1.5">guest</Badge>
+              <Badge variant="outline" className="text-xs py-0 px-1.5">{t("guest")}</Badge>
             )}
           </div>
         ))}
